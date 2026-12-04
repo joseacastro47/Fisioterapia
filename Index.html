@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica de Fisioterapia y Rehabilitación | Lic. José Antonio Castro Rodríguez - Placetas</title>
+    <meta name="description" content="Clínica privada de fisioterapia y rehabilitación física en Placetas, Villa Clara, Cuba. 35 años de experiencia clínica del Lic. José Antonio Castro Rodríguez. Consulta privada y atención a domicilio.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter y Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuración de paleta relajante (Azul médico suave / Verde salvia / Acentos cálidos) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        salvia: {
+                            50: '#F4F8F6',
+                            100: '#E3EFE9',
+                            200: '#C5DFD3',
+                            300: '#9BC5B3',
+                            400: '#6FA58F',
+                            500: '#4D8871',
+                            600: '#3B6D5A',
+                            700: '#305749',
+                            800: '#28473C',
+                            900: '#223B32',
+                        },
+                        medico: {
+                            50: '#F0F7FA',
+                            100: '#DCECF3',
+                            200: '#BDDCE8',
+                            300: '#8FC2D7',
+                            400: '#5AA0BE',
+                            500: '#3B82A2',
+                            600: '#2F6987',
+                            700: '#29566E',
+                            800: '#26495C',
+                            900: '#233E4E',
+                        },
+                        calido: {
+                            50: '#FDF8F3',
+                            100: '#FAF0E4',
+                            200: '#F4DEC4',
+                            400: '#E4A86B',
+                            500: '#D98E45',
+                            600: '#C27430',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados suaves para complementar Tailwind */
+        body {
+            background-color: #FAFCFB;
+            color: #1E293B;
+        }
+        .hero-pattern {
+            background-color: #F4F8F6;
+            background-image: radial-gradient(#C5DFD3 0.85px, transparent 0.85px), radial-gradient(#BDDCE8 0.85px, #F4F8F6 0.85px);
+            background-size: 34px 34px;
+            background-position: 0 0, 17px 17px;
+        }
+        .card-hover {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px -8px rgba(48, 87, 73, 0.12);
+            border-color: #9BC5B3;
+        }
+        /* Animación sutil para botón flotante de WhatsApp */
+        @keyframes pulse-soft {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45); }
+            50% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+        }
+        .whatsapp-pulse {
+            animation: pulse-soft 2.8s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-salvia-200 selection:text-salvia-900">
+
+    <!-- =====================================================================
+         CONFIGURACIÓN RÁPIDA EDITABLE POR EL ESPECIALISTA
+         Puede editar estos valores directamente en el bloque <script> al final 
+         o mediante el botón discreto "Configurar datos" en el pie de página.
+         ===================================================================== -->
+
+    <!-- BARRA DE NAVEGACIÓN FIJA (NAVBAR) -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-salvia-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Logotipo y Nombre de la Clínica -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-salvia-500 to-medico-600 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+                        <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading font-bold text-slate-800 text-sm sm:text-base leading-tight">
+                            Clínica de Fisioterapia y Rehabilitación
+                        </span>
+                        <span class="text-xs sm:text-sm font-medium text-salvia-700">
+                            Lic. José Antonio Castro Rodríguez
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de Navegación Escritorio -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+                    <a href="#inicio" class="hover:text-salvia-600 transition-colors py-2">Inicio</a>
+                    <a href="#sobre-mi" class="hover:text-salvia-600 transition-colors py-2">Sobre Mí</a>
+                    <a href="#servicios" class="hover:text-salvia-600 transition-colors py-2">Servicios</a>
+                    <a href="#ubicacion" class="hover:text-salvia-600 transition-colors py-2">Ubicación</a>
+                    <a href="#contacto" class="hover:text-salvia-600 transition-colors py-2">Contacto</a>
+                </nav>
+
+                <!-- Botón WhatsApp Escritorio + Botón Menú Móvil -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button type="button" onclick="abrirWhatsAppDirecto('Hola Lic. José Antonio, me gustaría consultar disponibilidad para una cita de fisioterapia.')" 
+                        class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
+                        <i data-lucide="message-circle" class="w-4 h-4 fill-current"></i>
+                        <span class="hidden sm:inline">WhatsApp</span>
+                        <span class="sm:hidden">Cita</span>
+                    </button>
+
+                    <!-- Botón Hamburguesa Móvil -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Abrir menú"
+                        class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:bg-salvia-50 hover:text-salvia-700 focus:outline-none">
+                        <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+                        <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-salvia-100 px-4 pt-2 pb-5 space-y-1 shadow-lg">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-salvia-50 hover:text-salvia-700">Inicio</a>
+            <a href="#sobre-mi" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-salvia-50 hover:text-salvia-700">Sobre Mí (35 años de experiencia)</a>
+            <a href="#servicios" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-salvia-50 hover:text-salvia-700">Servicios y Terapias</a>
+            <a href="#ubicacion" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-salvia-50 hover:text-salvia-700">Ubicación y Google Maps</a>
+            <a href="#contacto" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-salvia-50 hover:text-salvia-700">Agendar Consulta</a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         SECCIÓN HERO (PORTADA ACOGEDORA)
+         ===================================================================== -->
+    <section id="inicio" class="hero-pattern relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-salvia-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Columna de Texto Principal -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <!-- Insignia de Confianza y Ubicación -->
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 bg-white/90 border border-salvia-200 px-4 py-2 rounded-full shadow-xs">
+                        <span class="w-2.5 h-2.5 rounded-full bg-salvia-500"></span>
+                        <span class="text-xs sm:text-sm font-semibold text-salvia-800">
+                            Placetas, Villa Clara, Cuba • 35 años de experiencia clínica
+                        </span>
+                    </div>
+
+                    <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-800 leading-tight">
+                        Recupera tu movilidad, alivia el dolor y vuelve a disfrutar de tu bienestar
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Atención fisioterapéutica personalizada, humana y respaldada por <strong class="text-salvia-800 font-semibold">35 años de trayectoria profesional</strong> del Lic. José Antonio Castro Rodríguez. Brindamos rehabilitación integral tanto en nuestra consulta privada como con <strong class="text-medico-700 font-semibold">visitas a domicilio en Placetas</strong>.
+                    </p>
+
+                    <!-- Botones de Acción Principales -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <button type="button" onclick="abrirWhatsAppDirecto('Hola Lic. José Antonio, quisiera agendar una cita de fisioterapia.')"
+                            class="inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold px-6 py-4 rounded-2xl shadow-md hover:shadow-lg transition-all text-base cursor-pointer">
+                            <i data-lucide="message-circle" class="w-5 h-5 fill-current"></i>
+                            <span>Agendar cita por WhatsApp</span>
+                        </button>
+
+                        <a href="#ubicacion"
+                            class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-medico-50 text-medico-800 border border-medico-200 font-semibold px-6 py-4 rounded-2xl shadow-xs transition-all text-base">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-medico-600"></i>
+                            <span>Ver ubicación en Google Maps</span>
+                        </a>
+                    </div>
+
+                    <!-- Indicadores Rápidos de Atención -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 text-left">
+                        <div class="bg-white/85 backdrop-blur-xs border border-salvia-100 rounded-2xl p-3.5 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-salvia-100 text-salvia-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-800">35 Años</p>
+                                <p class="text-xs text-slate-500">Experiencia clínica real</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/85 backdrop-blur-xs border border-salvia-100 rounded-2xl p-3.5 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-medico-100 text-medico-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="building-2" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-800">Consulta Privada</p>
+                                <p class="text-xs text-slate-500">Equipamiento especializado</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/85 backdrop-blur-xs border border-salvia-100 rounded-2xl p-3.5 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-calido-100 text-calido-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="home" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-800">A Domicilio</p>
+                                <p class="text-xs text-slate-500">En todo Placetas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Visual / Tarjeta de Bienvenida Clínica -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-salvia-100 relative">
+                        <!-- Decoración superior cálida -->
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-5 mb-6">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-medico-600 to-salvia-600 text-white flex items-center justify-center font-heading font-bold text-xl shadow-sm">
+                                    JC
+                                </div>
+                                <div>
+                                    <h2 class="font-heading font-bold text-slate-800 text-lg">Lic. José Antonio Castro</h2>
+                                    <p class="text-sm text-salvia-700 font-medium">Fisioterapia y Rehabilitación</p>
+                                </div>
+                            </div>
+                            <span class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold bg-salvia-50 text-salvia-700 px-3 py-1.5 rounded-full border border-salvia-200">
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Activo
+                            </span>
+                        </div>
+
+                        <!-- Resumen de Enfoque Terapéutico -->
+                        <div class="space-y-4">
+                            <p class="text-sm text-slate-600 leading-relaxed italic bg-calido-50 border-l-4 border-calido-400 p-4 rounded-r-xl">
+                                "Cada paciente tiene una historia y un ritmo de recuperación distinto. Mi compromiso es acompañarte paso a paso con rigor profesional, paciencia y calidez humana."
+                            </p>
+
+                            <div class="space-y-2.5 pt-1">
+                                <div class="flex items-start gap-3 text-sm text-slate-700">
+                                    <i data-lucide="check" class="w-5 h-5 text-salvia-600 shrink-0 mt-0.5"></i>
+                                    <span>Valoración funcional individualizada desde la primera sesión.</span>
+                                </div>
+                                <div class="flex items-start gap-3 text-sm text-slate-700">
+                                    <i data-lucide="check" class="w-5 h-5 text-salvia-600 shrink-0 mt-0.5"></i>
+                                    <span>Combinación de agentes físicos (Ultrasonido Therasonic 1032, Electroterapia, Magnetoterapia) y terapia manual.</span>
+                                </div>
+                                <div class="flex items-start gap-3 text-sm text-slate-700">
+                                    <i data-lucide="check" class="w-5 h-5 text-salvia-600 shrink-0 mt-0.5"></i>
+                                    <span>Ambiente tranquilo apoyado con musicoterapia para reducir la tensión muscular.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <span class="flex items-center gap-1.5">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-medico-600"></i> Placetas, Villa Clara
+                            </span>
+                            <a href="#contacto" class="font-semibold text-medico-700 hover:text-medico-900 underline">
+                                Solicitar valoración →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN SOBRE EL ESPECIALISTA
+         ===================================================================== -->
+    <section id="sobre-mi" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                
+                <!-- Tarjeta de Trayectoria y Valores -->
+                <div class="lg:col-span-5 order-2 lg:order-1">
+                    <div class="bg-gradient-to-br from-salvia-50 via-white to-medico-50 rounded-3xl p-6 sm:p-8 border border-salvia-200/80 shadow-sm space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-salvia-600 text-white flex flex-col items-center justify-center shadow-sm">
+                                <span class="font-heading font-bold text-2xl leading-none">35</span>
+                                <span class="text-[11px] uppercase tracking-wider font-medium mt-0.5">Años</span>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-slate-800 text-lg">Vocación y Experiencia</h3>
+                                <p class="text-sm text-slate-600">Al servicio de la salud en Placetas</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-4">
+                            <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-2xs">
+                                <div class="flex items-center gap-2.5 font-semibold text-slate-800 text-sm mb-1">
+                                    <i data-lucide="stethoscope" class="w-4 h-4 text-medico-600"></i>
+                                    <span>Rigor Clínico</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600">
+                                    Protocolos adaptados a cada patología osteomioarticular, neurológica o postraumática.
+                                </p>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-2xs">
+                                <div class="flex items-center gap-2.5 font-semibold text-slate-800 text-sm mb-1">
+                                    <i data-lucide="heart" class="w-4 h-4 text-calido-600"></i>
+                                    <span>Trato Empático y Cercano</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600">
+                                    Escucha activa, respeto y seguimiento paciente para que te sientas seguro y comprendido.
+                                </p>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-2xs">
+                                <div class="flex items-center gap-2.5 font-semibold text-slate-800 text-sm mb-1">
+                                    <i data-lucide="cpu" class="w-4 h-4 text-salvia-600"></i>
+                                    <span>Equipamiento Especializado</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600">
+                                    Tecnología terapéutica confiable combinada con técnicas manuales tradicionales.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Narrativa Humana y Profesional -->
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-5">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider text-salvia-700 bg-salvia-100 px-3.5 py-1.5 rounded-full">
+                        Sobre el Especialista
+                    </span>
+                    <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-800 leading-snug">
+                        Lic. José Antonio Castro Rodríguez: 35 años dedicados a devolver movimiento y calidad de vida
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Con más de tres décadas y media de ejercicio clínico en fisioterapia y rehabilitación, el <strong>Lic. José Antonio Castro Rodríguez</strong> ha acompañado a generaciones de familias en <strong>Placetas, Villa Clara</strong>, en sus procesos de recuperación física.
+                    </p>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Su enfoque une la experiencia acumulada en el tratamiento de lesiones agudas y crónicas con una atención cercana, honesta y sin prisas. Entiende que detrás de cada dolor lumbar, esguince, contractura o parálisis facial hay una persona que necesita recuperar su independencia y tranquilidad diaria.
+                    </p>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Por ello, ofrece tanto un espacio tranquilo y equipado en su <strong>clínica privada en Placetas</strong> como la posibilidad de <strong>atención a domicilio</strong> para adultos mayores o pacientes con movilidad reducida que requieren rehabilitación en la comodidad de su hogar.
+                    </p>
+
+                    <div class="pt-3 flex flex-wrap gap-3">
+                        <a href="#servicios" class="inline-flex items-center gap-2 bg-salvia-600 hover:bg-salvia-700 text-white font-semibold text-sm px-5 py-3 rounded-xl transition-colors">
+                            <span>Conocer tratamientos y terapias</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN DE SERVICIOS Y TERAPIAS
+         ===================================================================== -->
+    <section id="servicios" class="py-16 sm:py-24 bg-salvia-50/70 border-y border-salvia-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Encabezado de Sección -->
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-medico-700 bg-medico-100 px-3.5 py-1.5 rounded-full">
+                    Servicios y Terapias
+                </span>
+                <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-800">
+                    Tratamientos integrales para tu recuperación física
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Aplicamos terapias físicas combinadas y personalizadas según el diagnóstico y evolución de cada paciente.
+                </p>
+            </div>
+
+            <!-- Cuadrícula de 9 Servicios -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- 1. Ultrasonido Terapéutico -->
+                <article class="bg-white rounded-2xl p-6 border border-salvia-100 shadow-2xs card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-medico-100 text-medico-700 flex items-center justify-center mb-5">
+                            <i data-lucide="waves" class="w-6 h-6"></i>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <h3 class="font-heading font-bold text-lg text-slate-800">Ultrasonido Terapéutico</h3>
+                        </div>
+                        <span class="inline-block text-[11px] font-semibold text-medico-700 bg-medico-50 px-2.5 py-0.5 rounded-md mb-3">
+                            Equipo Therasonic 1032
+                        </span>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Terapia de ondas sonoras de alta precisión ideal para tratar lesiones tendinosas, fascitis plantar, bursitis y procesos inflamatorios profundos, acelerando la reparación celular.
+                        </p>
+                    </div>
+                    <button type="button" onclick="seleccionarServicioParaCita('Ultrasonido Terapéutico')" class="mt-5 text-left text-xs font-semibold text-salvia-700 hover:text-salvia-900 inline-flex items-center gap-1 cursor-pointer">
+                        <span>Consultar sobre esta terapia</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </article>
+
+                <!-- 2. Electroterapia Analgésica y Excitomotora -->
+                <article class="bg-white rounded-2xl p-6 border border-salvia-100 shadow-2xs card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-salvia-100 text-salvia-700 flex items-center justify-center mb-5">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-800 mb-2">Electroterapia Analgésica y Excitomotora</h3>
+                        <span class="inline-block text-[11px] font-semibold text-salvia-700 bg-salvia-50 px-2.5 py-0.5 rounded-md mb-3">
+                            Corrientes TENS / EMS
+                        </span>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Estimulación eléctrica controlada para el alivio efectivo del dolor agudo o crónico, rehabilitación de <strong>parálisis facial</strong>, parálisis del nervio cubital o peroneo y fortalecimiento muscular.
+                        </p>
+                    </div>
+                    <button type="button" onclick="seleccionarServicioParaCita('Electroterapia (TENS / EMS)')" class="mt-5 text-left text-xs font-semibold text-salvia-700 hover:text-salvia-900 inline-flex items-center gap-1 cursor-pointer">
+                        <span>Consultar sobre esta terapia</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </article>
+
+                <!-- 3. Magnetoterapia -->
+                <article class="bg-white rounded-2xl p-6 border border-salvia-100 shadow-2xs card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-medico-100 text-medico-700 flex items-center justify-center mb-5">
+                            <i data-lucide="magnet" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-800 mb-2">Magnetoterapia</h3>
+                        <span class="inline-block text-[11px] font-semibold text-medico-700 bg-medico-50 px-2.5 py-0.5 rounded-md mb-3">
+                            Regeneración y Alivio Óseo
+                        </span>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Aplicación de campos magnéticos pulsátiles de baja frecuencia que favorecen la regeneración tisular, la consolidación ósea tras fracturas, artrosis y el alivio del dolor articular crónico.
+                        </p>
+                    </div>
+                    <button type="button" onclick="seleccionarServicioParaCita('Magnetoterapia')" class="mt-5 text-left text-xs font-semibold text-salvia-700 hover:text-salvia-900 inline-flex items-center gap-1 cursor-pointer">
+                        <span>Consultar sobre esta terapia</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </article>
+
+                <!-- 4. Termoterapia Infrarroja -->
+                <article class="bg-white rounded-2xl p-6 border border-salvia-100 shadow-2xs card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-calido-100 text-calido-600 flex items-center justify-center mb-5">
+                            <i data-lucide="sun" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-800 mb-2">Termoterapia Infrarroja</h3>
+                        <span class="inline-block text-[11px] font-semibold text-calido-600 bg-calido-50 px-2.5 py-0.5 rounded-md mb-3">
+                            Calor Terapéutico Profundo
+                        </span>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Calor superficial y penetrante mediante radiación infrarroja para lograr relajación muscular profunda, vasodilatación, mejora de la circulación sanguínea y preparación previa al masaje.
+                        </p>
+                    </div>
+                    <button type="button" onclick="seleccionarServicioParaCita('Termoterapia Infrarroja')" class="mt-5 text-left text-xs font-semibold text-salvia-700 hover:text-salvia-900 inline-flex items-center gap-1 cursor-pointer">
+                        <span>Consultar sobre esta terapia</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </article>
+
+                <!-- 5. Masoterapia y Acupresión -->
+                <article class="bg-white rounded-2xl p-6 border border-salvia-100 shadow-2xs card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-salvia-100 text-salvia-700 flex items-center justify-center mb-5">
+                            <i data-lucide="hand" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-800 mb-2">Masoterapia y Acupresión</h3>
+                        <span class="inline-block text-[11px] font-semibold text-salvia-700 bg-salvia-50 px-2.5 py-0.5 rounded-md mb-3">
+                            Terapia Manual Especializada
+                        </span>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Técnicas manuales terapéuticas y digito-presión en puntos clave para liberar contracturas cervicales y dorsales, descarga muscular y alivio de tensiones acumuladas.
+                        </p>
+                    </div>
+                    <button type="button" onclick="seleccionarServicioParaCita('Masoterapia y Acupresión')" class="mt-5 text-left text-xs font-semibold text-salvia-700 hover:text-salvia-900 inline-flex items-center gap-1 cursor-pointer">
+                        <span>Consultar sobre esta terapia</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </article>
+
+                <!-- 6. Ejercicios Terapéuticos y Rehabilitación Funcional -->
+                <article class="bg-white rounded-2xl p-6 border border-salvia-100 shadow-2xs card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-medico-100 text-medico-700 flex items-center justify-center mb-5">
+                            <i data-lucide="activity" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-800 mb-2">Ejercicios Terapéuticos y Rehabilitación Funcional</h3>
+                        <span class="inline-block text-[11px] font-semibold text-medico-700 bg-medico-50 px-2.5 py-0.5 rounded-md mb-3">
+                            Recuperación Activa Guiada
+                        </span>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Programas progresivos de movilidad, equilibrio y fuerza para recuperación post-inmovilización (yesos o cirugías), esguinces de tobillo o rodilla y rigidez articular.
+                        </p>
+                    </div>
+                    <button type="button" onclick="seleccionarServicioParaCita('Rehabilitación Funcional y Ejercicios')" class="mt-5 text-left text-xs font-semibold text-salvia-700 hover:text-salvia-900 inline-flex items-center gap-1 cursor-pointer">
+                        <span>Consultar sobre esta terapia</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </article>
+
+                <!-- 7. Ventosaterapia (Cupping) -->
+                <article class="bg-white rounded-2xl p-6 border border-salvia-100 shadow-2xs card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-calido-100 text-calido-600 flex items-center justify-center mb-5">
+                            <i data-lucide="circle-dot" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-800 mb-2">Ventosaterapia (Cupping)</h3>
+                        <span class="inline-block text-[11px] font-semibold text-calido-600 bg-calido-50 px-2.5 py-0.5 rounded-md mb-3">
+                            Descompresión Miofascial
+                        </span>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Aplicación terapéutica de ventosas para mejorar la microcirculación local, descomprimir tejidos profundos y aliviar eficazmente sacrolumbalgias y dolor miofascial rebelde.
+                        </p>
+                    </div>
+                    <button type="button" onclick="seleccionarServicioParaCita('Ventosaterapia (Cupping)')" class="mt-5 text-left text-xs font-semibold text-salvia-700 hover:text-salvia-900 inline-flex items-center gap-1 cursor-pointer">
+                        <span>Consultar sobre esta terapia</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </article>
+
+                <!-- 8. Musicoterapia -->
+                <article class="bg-white rounded-2xl p-6 border border-salvia-100 shadow-2xs card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-salvia-100 text-salvia-700 flex items-center justify-center mb-5">
+                            <i data-lucide="music" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-800 mb-2">Musicoterapia</h3>
+                        <span class="inline-block text-[11px] font-semibold text-salvia-700 bg-salvia-50 px-2.5 py-0.5 rounded-md mb-3">
+                            Bienestar Emocional y Físico
+                        </span>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Complemento armónico durante las sesiones terapéuticas que favorece la relajación integral del sistema nervioso, disminuye el estrés y potencia la respuesta positiva al tratamiento.
+                        </p>
+                    </div>
+                    <button type="button" onclick="seleccionarServicioParaCita('Sesión Integral con Musicoterapia')" class="mt-5 text-left text-xs font-semibold text-salvia-700 hover:text-salvia-900 inline-flex items-center gap-1 cursor-pointer">
+                        <span>Consultar sobre esta terapia</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </article>
+
+                <!-- 9. Atención a Domicilio en Placetas -->
+                <article class="bg-gradient-to-br from-medico-600 to-salvia-700 text-white rounded-2xl p-6 shadow-md card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-white/15 text-white flex items-center justify-center mb-5">
+                            <i data-lucide="home" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-white mb-2">Atención a Domicilio en Placetas</h3>
+                        <span class="inline-block text-[11px] font-semibold text-salvia-100 bg-white/15 px-2.5 py-0.5 rounded-md mb-3">
+                            Rehabilitación en tu Hogar
+                        </span>
+                        <p class="text-sm text-salvia-50 leading-relaxed">
+                            Llevamos la fisioterapia directamente hasta tu casa en Placetas. Especialmente pensado para adultos mayores, pacientes encamados, postoperatorios o personas con movilidad reducida.
+                        </p>
+                    </div>
+                    <button type="button" onclick="seleccionarServicioParaCita('Atención a Domicilio en Placetas', 'A domicilio')" class="mt-5 text-left text-xs font-semibold text-white hover:text-calido-200 inline-flex items-center gap-1 cursor-pointer">
+                        <span>Solicitar visita a domicilio</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN DE UBICACIÓN Y GOOGLE MAPS (PLACETAS, VILLA CLARA, CUBA)
+         ===================================================================== -->
+    <section id="ubicacion" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-salvia-700 bg-salvia-100 px-3.5 py-1.5 rounded-full">
+                    Ubicación y Horarios
+                </span>
+                <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-800">
+                    Encuéntranos en Placetas, Villa Clara, Cuba
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Fácil acceso en el municipio de Placetas, con opción de atención presencial en nuestra consulta privada o visitas programadas a domicilio.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Información de Dirección y Horarios -->
+                <div class="lg:col-span-5 bg-salvia-50/80 rounded-3xl p-6 sm:p-8 border border-salvia-200/80 flex flex-col justify-between space-y-6">
+                    <div class="space-y-6">
+                        <!-- Bloque Dirección -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-white text-medico-600 flex items-center justify-center shrink-0 shadow-2xs border border-salvia-100">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-slate-800 text-base">Dirección de la Clínica</h3>
+                                <p id="texto-direccion-clinica" class="text-sm text-slate-600 mt-1 leading-relaxed">
+                                    Clínica Privada de Fisioterapia y Rehabilitación — Lic. José Antonio Castro Rodríguez.<br>
+                                    <strong>Placetas, Villa Clara, Cuba</strong> (Ver ubicación exacta en Google Maps).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Bloque Horarios Sugeridos -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-white text-salvia-600 flex items-center justify-center shrink-0 shadow-2xs border border-salvia-100">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div class="w-full">
+                                <h3 class="font-heading font-bold text-slate-800 text-base">Horarios de Atención</h3>
+                                <ul id="lista-horarios" class="text-sm text-slate-600 mt-2 space-y-1.5">
+                                    <li class="flex justify-between border-b border-salvia-200/60 pb-1">
+                                        <span>Lunes a Viernes:</span>
+                                        <span class="font-semibold text-slate-800">8:30 AM – 5:00 PM</span>
+                                    </li>
+                                    <li class="flex justify-between border-b border-salvia-200/60 pb-1">
+                                        <span>Sábados:</span>
+                                        <span class="font-semibold text-slate-800">8:30 AM – 12:30 PM</span>
+                                    </li>
+                                    <li class="flex justify-between">
+                                        <span>Visitas a Domicilio:</span>
+                                        <span class="font-semibold text-medico-700">Previa coordinación</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Bloque Modalidades -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-white text-calido-600 flex items-center justify-center shrink-0 shadow-2xs border border-salvia-100">
+                                <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-slate-800 text-base">Modalidad de Atención</h3>
+                                <p class="text-sm text-slate-600 mt-1">
+                                    Atendemos por cita previa para evitar esperas y dedicar a cada paciente el tiempo que merece, tanto en consulta como en su hogar.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botón Destacado Google Maps -->
+                    <div class="pt-2 space-y-2.5">
+                        <a id="btn-google-maps-externo" 
+                           href="https://www.google.com/maps/search/?api=1&query=Placetas,+Villa+Clara,+Cuba" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2.5 bg-medico-600 hover:bg-medico-700 text-white font-semibold px-5 py-3.5 rounded-2xl shadow-sm transition-all text-sm sm:text-base">
+                            <i data-lucide="external-link" class="w-5 h-5"></i>
+                            <span>Abrir ubicación exacta en Google Maps</span>
+                        </a>
+                        <p class="text-[11px] text-center text-slate-500">
+                            Se abrirá la aplicación o página de Google Maps para guiarte hasta la clínica.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Contenedor Interactivo de Mapa (Iframe centrado en Placetas, Cuba) -->
+                <div class="lg:col-span-7 bg-slate-100 rounded-3xl overflow-hidden border border-salvia-200 shadow-sm min-h-[340px] sm:min-h-[420px] relative flex flex-col">
+                    <iframe 
+                        id="iframe-google-maps"
+                        title="Mapa de ubicación en Placetas, Villa Clara, Cuba"
+                        src="https://maps.google.com/maps?q=Placetas%2C%20Villa%20Clara%2C%20Cuba&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                        class="w-full h-full min-h-[340px] sm:min-h-[420px] border-0 flex-grow"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <div class="bg-white/95 backdrop-blur-xs px-4 py-2.5 border-t border-salvia-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                        <span class="flex items-center gap-1.5 font-medium">
+                            <span class="w-2 h-2 rounded-full bg-medico-600"></span>
+                            Placetas, Villa Clara, Cuba
+                        </span>
+                        <button type="button" onclick="abrirModalConfiguracion()" class="text-medico-700 hover:text-medico-900 font-semibold underline cursor-pointer">
+                            ¿Eres el Dr. José Antonio? Personalizar enlace exacto de Maps
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN DE RESERVA / CONTACTO RÁPIDO POR WHATSAPP
+         ===================================================================== -->
+    <section id="contacto" class="py-16 sm:py-24 bg-gradient-to-b from-medico-50/70 to-salvia-50/80 border-t border-salvia-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="bg-white rounded-3xl shadow-xl border border-salvia-100 overflow-hidden">
+                <!-- Cabecera de Tarjeta de Cita -->
+                <div class="bg-gradient-to-r from-salvia-700 to-medico-700 px-6 sm:px-10 py-8 text-white">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="inline-block text-xs font-semibold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-2">
+                                Contacto Rápido y Directo
+                            </span>
+                            <h2 class="font-heading text-2xl sm:text-3xl font-bold">
+                                Solicita tu cita o consulta por WhatsApp
+                            </h2>
+                            <p class="text-salvia-100 text-sm sm:text-base mt-1">
+                                Completa estos breves datos y se abrirá WhatsApp con tu mensaje listo para enviar al Lic. José Antonio Castro.
+                            </p>
+                        </div>
+                        <div class="w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center shrink-0 self-start sm:self-center">
+                            <i data-lucide="calendar-plus" class="w-7 h-7 text-white"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario Interactivo -->
+                <form id="form-whatsapp" class="p-6 sm:p-10 space-y-6" novalidate>
+                    <!-- Mensaje de validación amigable (reemplaza alert()) -->
+                    <div id="form-feedback" class="hidden rounded-2xl p-4 text-sm font-medium border"></div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Nombre del Paciente -->
+                        <div>
+                            <label for="paciente-nombre" class="block text-sm font-semibold text-slate-700 mb-2">
+                                Nombre y apellidos <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i data-lucide="user" class="w-4 h-4"></i>
+                                </span>
+                                <input type="text" id="paciente-nombre" name="nombre" required
+                                    placeholder="Ej. María Elena Pérez"
+                                    class="w-full pl-10 pr-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-salvia-500 focus:ring-2 focus:ring-salvia-200 outline-none transition-all text-sm text-slate-800">
+                            </div>
+                        </div>
+
+                        <!-- Modalidad Preferida -->
+                        <div>
+                            <label for="paciente-modalidad" class="block text-sm font-semibold text-slate-700 mb-2">
+                                Modalidad de atención preferida
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                </span>
+                                <select id="paciente-modalidad" name="modalidad"
+                                    class="w-full pl-10 pr-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-salvia-500 focus:ring-2 focus:ring-salvia-200 outline-none transition-all text-sm text-slate-800">
+                                    <option value="En clínica privada (Placetas)">En clínica privada (Placetas)</option>
+                                    <option value="A domicilio (en Placetas)">A domicilio (en Placetas)</option>
+                                    <option value="Aún no estoy seguro / Consultar">Aún no estoy seguro / Consultar</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Motivo de Consulta -->
+                    <div>
+                        <label for="paciente-motivo" class="block text-sm font-semibold text-slate-700 mb-2">
+                            Motivo de consulta o terapia de interés <span class="text-red-500">*</span>
+                        </label>
+                        <textarea id="paciente-motivo" name="motivo" rows="3" required
+                            placeholder="Ej. Dolor lumbar desde hace una semana, esguince de tobillo, parálisis facial, rehabilitación post-yeso..."
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-salvia-500 focus:ring-2 focus:ring-salvia-200 outline-none transition-all text-sm text-slate-800"></textarea>
+                        
+                        <!-- Etiquetas rápidas para facilitar al paciente -->
+                        <div class="flex flex-wrap gap-2 mt-2.5">
+                            <span class="text-xs text-slate-500 py-1">Sugerencias rápidas:</span>
+                            <button type="button" onclick="agregarMotivoRapido('Dolor lumbar / Ciática')" class="text-xs bg-salvia-50 hover:bg-salvia-100 text-salvia-800 border border-salvia-200 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
+                                + Dolor lumbar
+                            </button>
+                            <button type="button" onclick="agregarMotivoRapido('Dolor cervical / Contractura')" class="text-xs bg-salvia-50 hover:bg-salvia-100 text-salvia-800 border border-salvia-200 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
+                                + Dolor cervical
+                            </button>
+                            <button type="button" onclick="agregarMotivoRapido('Esguince / Rehabilitación articular')" class="text-xs bg-salvia-50 hover:bg-salvia-100 text-salvia-800 border border-salvia-200 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
+                                + Esguince
+                            </button>
+                            <button type="button" onclick="agregarMotivoRapido('Parálisis facial')" class="text-xs bg-salvia-50 hover:bg-salvia-100 text-salvia-800 border border-salvia-200 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
+                                + Parálisis facial
+                            </button>
+                            <button type="button" onclick="agregarMotivoRapido('Fascitis plantar / Tendinitis')" class="text-xs bg-salvia-50 hover:bg-salvia-100 text-salvia-800 border border-salvia-200 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
+                                + Fascitis plantar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Botón de Envío a WhatsApp -->
+                    <div class="pt-2">
+                        <button type="submit"
+                            class="w-full inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-base px-6 py-4 rounded-2xl shadow-md hover:shadow-lg transition-all cursor-pointer">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                            <span>Enviar solicitud por WhatsApp</span>
+                        </button>
+                        <p class="text-xs text-center text-slate-500 mt-3 flex items-center justify-center gap-1.5">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-salvia-600"></i>
+                            <span>Tu mensaje se envía directamente al WhatsApp del Lic. José Antonio Castro sin intermediarios.</span>
+                        </p>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         PIE DE PÁGINA (FOOTER)
+         ===================================================================== -->
+    <footer class="bg-slate-900 text-slate-300 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-slate-800">
+                
+                <!-- Columna 1: Identidad -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-salvia-600 text-white flex items-center justify-center">
+                            <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-white text-base">
+                                Clínica de Fisioterapia y Rehabilitación
+                            </h3>
+                            <p class="text-xs text-salvia-300">Lic. José Antonio Castro Rodríguez</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-md">
+                        35 años de experiencia clínica brindando rehabilitación física integral, humana y personalizada en Placetas, Villa Clara, Cuba. Consulta privada y atención a domicilio.
+                    </p>
+                </div>
+
+                <!-- Columna 2: Resumen de Terapias -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="font-heading font-semibold text-white text-sm uppercase tracking-wider">
+                        Terapias Principales
+                    </h4>
+                    <ul class="text-sm text-slate-400 space-y-2">
+                        <li>• Ultrasonido Terapéutico (Therasonic 1032)</li>
+                        <li>• Electroterapia (TENS / EMS) y Magnetoterapia</li>
+                        <li>• Termoterapia Infrarroja y Ventosaterapia</li>
+                        <li>• Masoterapia, Acupresión y Rehabilitación Funcional</li>
+                        <li>• Atención a Domicilio en Placetas</li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Ubicación y Contacto -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-heading font-semibold text-white text-sm uppercase tracking-wider">
+                        Ubicación y Contacto
+                    </h4>
+                    <p class="text-sm text-slate-400 flex items-start gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-salvia-400 shrink-0 mt-1"></i>
+                        <span>Placetas, Villa Clara, Cuba</span>
+                    </p>
+                    <p class="text-sm text-slate-400 flex items-center gap-2">
+                        <i data-lucide="phone" class="w-4 h-4 text-salvia-400 shrink-0"></i>
+                        <span id="footer-telefono-display">+53 5000 0000</span>
+                    </p>
+                    <div class="pt-2">
+                        <button type="button" onclick="abrirWhatsAppDirecto('Hola Lic. José Antonio, le escribo desde su página web.')"
+                            class="inline-flex items-center gap-2 bg-salvia-700 hover:bg-salvia-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Escribir por WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Barra Inferior de Créditos y Botón de Configuración para el Propietario -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>
+                    © <span id="anio-actual"></span> Clínica de Fisioterapia y Rehabilitación - Lic. José Antonio Castro Rodríguez. Todos los derechos reservados.
+                </p>
+                <button type="button" onclick="abrirModalConfiguracion()" class="text-slate-400 hover:text-salvia-300 inline-flex items-center gap-1.5 transition-colors cursor-pointer">
+                    <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+                    <span>Personalizar WhatsApp / Google Maps</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP EN MÓVIL Y ESCRITORIO -->
+    <button type="button" 
+        onclick="abrirWhatsAppDirecto('Hola Lic. José Antonio, me gustaría pedir información sobre una consulta de fisioterapia.')"
+        aria-label="Contactar por WhatsApp"
+        class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-xl flex items-center justify-center whatsapp-pulse transition-transform hover:scale-105 cursor-pointer">
+        <i data-lucide="message-circle" class="w-7 h-7 fill-current"></i>
+    </button>
+
+    <!-- =====================================================================
+         MODAL DE CONFIGURACIÓN RÁPIDA PARA EL LIC. JOSÉ ANTONIO
+         Permite actualizar fácilmente el número de WhatsApp, dirección exacta 
+         y enlace directo de Google Maps sin tocar código.
+         ===================================================================== -->
+    <div id="modal-config" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-salvia-100 space-y-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-salvia-100 text-salvia-700 flex items-center justify-center">
+                        <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-slate-800 text-lg">Personalizar Datos de la Clínica</h3>
+                </div>
+                <button type="button" onclick="cerrarModalConfiguracion()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-600">
+                Aquí puedes colocar tu número real de WhatsApp en Cuba (con código 53) y el enlace directo de tu ubicación en Google Maps. Los cambios se guardan en este navegador.
+            </p>
+
+            <div class="space-y-4">
+                <div>
+                    <label for="cfg-whatsapp" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                        Número de WhatsApp (con código de país, sin + ni espacios)
+                    </label>
+                    <input type="text" id="cfg-whatsapp" placeholder="Ej. 5352345678"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-salvia-500 outline-none">
+                    <p class="text-[11px] text-slate-400 mt-1">Ejemplo para Cuba: 53 seguido de los 8 dígitos de tu móvil.</p>
+                </div>
+
+                <div>
+                    <label for="cfg-direccion" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                        Dirección física visible (opcional)
+                    </label>
+                    <input type="text" id="cfg-direccion" placeholder="Ej. Calle 2da del Sur #45 e/ 1ra y 2da del Oeste, Placetas, Villa Clara"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-salvia-500 outline-none">
+                </div>
+
+                <div>
+                    <label for="cfg-maps-url" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                        Enlace exacto de Google Maps (Compartir ubicación)
+                    </label>
+                    <input type="url" id="cfg-maps-url" placeholder="https://maps.app.goo.gl/..."
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-salvia-500 outline-none">
+                    <p class="text-[11px] text-slate-400 mt-1">Abre tu clínica en Google Maps, pulsa "Compartir" → "Copiar vínculo" y pégalo aquí.</p>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+                <button type="button" onclick="cerrarModalConfiguracion()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">
+                    Cancelar
+                </button>
+                <button type="button" onclick="guardarConfiguracionClinica()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-salvia-600 hover:bg-salvia-700 text-white shadow-xs cursor-pointer">
+                    Guardar cambios
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LÓGICA JAVASCRIPT INTERACTIVA
+         ===================================================================== -->
+    <script>
+        /**
+         * CONFIGURACIÓN POR DEFECTO DE LA CLÍNICA
+         * El Lic. José Antonio Castro Rodríguez puede editar directamente estas
+         * constantes en el código o usar el botón "Personalizar WhatsApp / Google Maps".
+         */
+        const CONFIG_DEFECTO = {
+            whatsappNumero: "5350000000", // <-- Reemplazar con el número real (ej. "535284XXXX")
+            direccionTexto: "Clínica Privada de Fisioterapia y Rehabilitación — Lic. José Antonio Castro Rodríguez. Placetas, Villa Clara, Cuba.",
+            googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Placetas,+Villa+Clara,+Cuba"
+        };
+
+        // Estado activo de configuración (lee de localStorage si fue personalizado)
+        let configClinica = { ...CONFIG_DEFECTO };
+
+        // Inicialización al cargar el documento
+        document.addEventListener("DOMContentLoaded", () => {
+            // Renderizar iconos Lucide
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+            // Año actual en el pie de página
+            const anioEl = document.getElementById("anio-actual");
+            if (anioEl) anioEl.textContent = new Date().getFullYear();
+
+            // Cargar configuración guardada localmente si existe
+            cargarConfiguracionGuardada();
+
+            // Configurar menú móvil
+            inicializarMenuMovil();
+
+            // Configurar formulario de WhatsApp
+            inicializarFormularioWhatsApp();
+        });
+
+        /**
+         * Carga configuración personalizada desde localStorage si existe
+         */
+        function cargarConfiguracionGuardada() {
+            try {
+                const guardada = localStorage.getItem("clinica_jac_config_v1");
+                if (guardada) {
+                    const parsed = JSON.parse(guardada);
+                    configClinica = { ...CONFIG_DEFECTO, ...parsed };
+                }
+            } catch (e) {
+                console.warn("No se pudo leer almacenamiento local:", e);
+            }
+            aplicarConfiguracionUI();
+        }
+
+        /**
+         * Actualiza los enlaces y textos visibles según la configuración activa
+         */
+        function aplicarConfiguracionUI() {
+            // Actualizar enlace externo de Google Maps
+            const btnMaps = document.getElementById("btn-google-maps-externo");
+            if (btnMaps && configClinica.googleMapsUrl) {
+                btnMaps.href = configClinica.googleMapsUrl;
+            }
+
+            // Actualizar texto de dirección si se personalizó
+            const textoDir = document.getElementById("texto-direccion-clinica");
+            if (textoDir && configClinica.direccionTexto) {
+                textoDir.innerHTML = `${escapeHTML(configClinica.direccionTexto)}`;
+            }
+
+            // Mostrar número formateado en el footer
+            const footerTel = document.getElementById("footer-telefono-display");
+            if (footerTel && configClinica.whatsappNumero) {
+                footerTel.textContent = formatearTelefonoVisible(configClinica.whatsappNumero);
+            }
+        }
+
+        /**
+         * Formatea el número para lectura humana (ej. 5351234567 -> +53 5123 4567)
+         */
+        function formatearTelefonoVisible(num) {
+            const limpio = String(num).replace(/\D/g, "");
+            if (limpio.startsWith("53") && limpio.length === 10) {
+                return `+53 ${limpio.slice(2, 6)} ${limpio.slice(6)}`;
+            }
+            return `+${limpio}`;
+        }
+
+        /**
+         * Abre WhatsApp con un mensaje prellenado
+         */
+        function abrirWhatsAppDirecto(mensaje) {
+            const numeroLimpio = String(configClinica.whatsappNumero).replace(/\D/g, "");
+            const textoCodificado = encodeURIComponent(mensaje);
+            const urlWhatsApp = `https://wa.me/${numeroLimpio}?text=${textoCodificado}`;
+            window.open(urlWhatsApp, "_blank", "noopener,noreferrer");
+        }
+
+        /**
+         * Selecciona automáticamente un servicio desde las tarjetas y desplaza al formulario
+         */
+        function seleccionarServicioParaCita(nombreTerapia, modalidadOpcional = null) {
+            const campoMotivo = document.getElementById("paciente-motivo");
+            const campoModalidad = document.getElementById("paciente-modalidad");
+            const seccionContacto = document.getElementById("contacto");
+
+            if (campoMotivo) {
+                campoMotivo.value = `Consulta sobre: ${nombreTerapia}`;
+            }
+
+            if (modalidadOpcional && campoModalidad) {
+                for (let i = 0; i < campoModalidad.options.length; i++) {
+                    if (campoModalidad.options[i].value.toLowerCase().includes(modalidadOpcional.toLowerCase())) {
+                        campoModalidad.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+
+            if (seccionContacto) {
+                seccionContacto.scrollIntoView({ behavior: "smooth" });
+                setTimeout(() => {
+                    const campoNombre = document.getElementById("paciente-nombre");
+                    if (campoNombre) campoNombre.focus();
+                }, 600);
+            }
+        }
+
+        /**
+         * Añade etiquetas rápidas al campo de motivo de consulta
+         */
+        function agregarMotivoRapido(texto) {
+            const campoMotivo = document.getElementById("paciente-motivo");
+            if (!campoMotivo) return;
+            const actual = campoMotivo.value.trim();
+            if (!actual) {
+                campoMotivo.value = texto;
+            } else if (!actual.toLowerCase().includes(texto.toLowerCase())) {
+                campoMotivo.value = `${actual}, ${texto}`;
+            }
+            campoMotivo.focus();
+        }
+
+        /**
+         * Gestión del formulario de cita y generación de enlace WhatsApp
+         */
+        function inicializarFormularioWhatsApp() {
+            const form = document.getElementById("form-whatsapp");
+            const feedback = document.getElementById("form-feedback");
+
+            if (!form) return;
+
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+
+                const nombre = document.getElementById("paciente-nombre").value.trim();
+                const modalidad = document.getElementById("paciente-modalidad").value;
+                const motivo = document.getElementById("paciente-motivo").value.trim();
+
+                // Validación amigable sin alert()
+                if (!nombre || !motivo) {
+                    mostrarFeedbackFormulario(
+                        "Por favor, escribe tu nombre y el motivo de consulta para preparar tu mensaje de WhatsApp.",
+                        "error"
+                    );
+                    return;
+                }
+
+                // Construir mensaje estructurado y cordial en español
+                const mensajeWhatsApp = 
+`Hola Lic. José Antonio Castro, le escribo desde la página web de su clínica en Placetas.
+
+*Nombre:* ${nombre}
+*Modalidad:* ${modalidad}
+*Motivo de consulta:* ${motivo}
+
+¿Podría indicarme disponibilidad de horario? Muchas gracias.`;
+
+                mostrarFeedbackFormulario(
+                    "Abriendo WhatsApp con tu solicitud lista para enviar...",
+                    "exito"
+                );
+
+                abrirWhatsAppDirecto(mensajeWhatsApp);
+            });
+        }
+
+        function mostrarFeedbackFormulario(texto, tipo) {
+            const feedback = document.getElementById("form-feedback");
+            if (!feedback) return;
+
+            feedback.textContent = texto;
+            feedback.classList.remove("hidden", "bg-red-50", "text-red-700", "border-red-200", "bg-salvia-50", "text-salvia-800", "border-salvia-200");
+
+            if (tipo === "error") {
+                feedback.classList.add("bg-red-50", "text-red-700", "border-red-200");
+            } else {
+                feedback.classList.add("bg-salvia-50", "text-salvia-800", "border-salvia-200");
+            }
+        }
+
+        /**
+         * Menú hamburguesa adaptable para móviles
+         */
+        function inicializarMenuMovil() {
+            const btn = document.getElementById("mobile-menu-btn");
+            const menu = document.getElementById("mobile-menu");
+            const iconOpen = document.getElementById("menu-icon-open");
+            const iconClose = document.getElementById("menu-icon-close");
+            const links = document.querySelectorAll(".mobile-link");
+
+            if (!btn || !menu) return;
+
+            const toggleMenu = () => {
+                const abierto = !menu.classList.contains("hidden");
+                if (abierto) {
+                    menu.classList.add("hidden");
+                    iconOpen.classList.remove("hidden");
+                    iconClose.classList.add("hidden");
+                } else {
+                    menu.classList.remove("hidden");
+                    iconOpen.classList.add("hidden");
+                    iconClose.classList.remove("hidden");
+                }
+            };
+
+            btn.addEventListener("click", toggleMenu);
+            links.forEach(link => {
+                link.addEventListener("click", () => {
+                    menu.classList.add("hidden");
+                    iconOpen.classList.remove("hidden");
+                    iconClose.classList.add("hidden");
+                });
+            });
+        }
+
+        /**
+         * Funciones del Modal de Configuración para el Especialista
+         */
+        function abrirModalConfiguracion() {
+            const modal = document.getElementById("modal-config");
+            document.getElementById("cfg-whatsapp").value = configClinica.whatsappNumero || "";
+            document.getElementById("cfg-direccion").value = configClinica.direccionTexto || "";
+            document.getElementById("cfg-maps-url").value = configClinica.googleMapsUrl || "";
+            modal.classList.remove("hidden");
+        }
+
+        function cerrarModalConfiguracion() {
+            document.getElementById("modal-config").classList.add("hidden");
+        }
+
+        function guardarConfiguracionClinica() {
+            const nuevoWa = document.getElementById("cfg-whatsapp").value.replace(/\D/g, "");
+            const nuevaDir = document.getElementById("cfg-direccion").value.trim();
+            const nuevoMaps = document.getElementById("cfg-maps-url").value.trim();
+
+            if (nuevoWa) configClinica.whatsappNumero = nuevoWa;
+            if (nuevaDir) configClinica.direccionTexto = nuevaDir;
+            if (nuevoMaps) configClinica.googleMapsUrl = nuevoMaps;
+
+            try {
+                localStorage.setItem("clinica_jac_config_v1", JSON.stringify(configClinica));
+            } catch (e) {
+                console.warn("No se pudo guardar en localStorage:", e);
+            }
+
+            aplicarConfiguracionUI();
+            cerrarModalConfiguracion();
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
